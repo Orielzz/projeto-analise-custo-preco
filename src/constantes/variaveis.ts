@@ -1,0 +1,55 @@
+export const CORRENCIA_MONETARIA_PADRAO = 'BRL';
+/**
+ * MERCADO LIVRE
+ */
+export const ML_CAMPO_SKU = 'SKU';
+export const ML_CAMPO_CODIGO_ANUNCIO = '# de anúncio';
+export const ML_CAMPO_DESCRICAO = 'Título do anúncio';
+export const ML_CAMPO_TARIFA = 'Tarifa de venda e impostos (BRL)';
+export const ML_CAMPO_PRECO_VENDA = 'Receita por produtos (BRL)';
+export const ML_REGEX_KIT = /KIT(\d+)/i;
+export const SKU_PACOTE_DIF_PRODUTOS = '0'
+
+/**
+ * TIK TOK
+ */
+
+export const TTK_CAMPO_SKU = 'Seller SKU';
+export const TTK_CAMPO_CODIGO_ANUNCIO = 'SKU ID';
+export const TTK_CAMPO_DESCRICAO = 'Product Name';
+export const TTK_CAMPO_PRECO_VENDA_SEM_DESCONTO = 'SKU Unit Original Price';
+export const TTK_CAMPO_DESCONTO_PLATAFORMA = 'SKU Platform Discount';
+export const TTK_CAMPO_DESCONTO_VENDEDOR = 'SKU Seller Discount';
+
+
+/**
+ * SHOPEE
+ */
+
+export const SHP_CAMPO_SKU = 'numero-de-referencia-sku';
+export const SHP_CAMPO_CODIGO_ANUNCIO = 'id-do-pedido';
+export const SHP_CAMPO_DESCRICAO = 'nome-do-produto';
+export const SHP_CAMPO_PRECO_VENDA = 'preco-acordado';
+export const SHP_CAMPO_COMISSAO = 'taxa-de-comissao-bruta';
+export const SHP_CAMPO_TAXA_DE_SERVICO = 'taxa-de-servico-liquida';
+export const SHP_CAMPO_QUANTIDADE = 'quantidade';
+export const SHP_REGEX_KIT = /KIT\.(\d+)\.(\d+)/i;
+
+
+/**
+ * PLANILHA CUSTO
+ *
+ */
+
+export const PLANILHA_CUSTO_CAMPO_SKU = 'REF';
+export const PLANILHA_CUSTO_CAMPO_PLATAFORMA = 'PLATAFORMA';
+export const PLANILHA_CUSTO_CAMPO_TIPO_PRECO = 'TIPO DE PRECO';
+export const PLANILHA_CUSTO_CAMPO_CUSTO = 'CUSTO';
+export const PLANILHA_CUSTO_CAMPO_KIT2 = 'KIT 2';
+export const PLANILHA_CUSTO_CAMPO_KIT3 = 'KIT 3';
+export const PLANILHA_CUSTO_CAMPO_KIT4 = 'KIT 4';
+export const PLANILHA_CUSTO_CAMPO_KIT5 = 'KIT 5';
+
+
+export const TIPO_PRECO_CADASTRO = 'CADASTRO';
+export const TIPO_PRECO_PROMOCAO = 'PROMOÇÃO';
