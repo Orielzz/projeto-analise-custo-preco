@@ -1,5 +1,5 @@
 import { MSG_ERRO_VALOR_SKU_INVALIDO, MSG_ERRO_VALOR_MOEDA_INVALIDO } from '../constantes/mensagens';
-import { TTK_CAMPO_CODIGO_ANUNCIO, TTK_CAMPO_DESCONTO_PLATAFORMA, TTK_CAMPO_DESCONTO_VENDEDOR, TTK_CAMPO_DESCRICAO, TTK_CAMPO_PRECO_VENDA_SEM_DESCONTO, TTK_CAMPO_SKU } from '../constantes/variaveis';
+import { TTK_CAMPO_CODIGO_ANUNCIO, TTK_CAMPO_DATA, TTK_CAMPO_DESCONTO_PLATAFORMA, TTK_CAMPO_DESCONTO_VENDEDOR, TTK_CAMPO_DESCRICAO, TTK_CAMPO_PRECO_VENDA_SEM_DESCONTO, TTK_CAMPO_SKU } from '../constantes/variaveis';
 import type { ProdutoTTK } from '../model/produto-TTK';
 import { Money } from 'ts-money';
 export function mapearProdutosTTK(objetos:any): ProdutoTTK[] {
@@ -9,6 +9,7 @@ export function mapearProdutosTTK(objetos:any): ProdutoTTK[] {
             codigo: objeto[TTK_CAMPO_CODIGO_ANUNCIO],
             descricao: objeto[TTK_CAMPO_DESCRICAO],
             precoDeVendaSemDescontoTTK: lidarComMoney(objeto[TTK_CAMPO_PRECO_VENDA_SEM_DESCONTO]),
+            dataVenda: new Date(objeto[TTK_CAMPO_DATA]),
             descontoDoTTK: lidarComMoney(objeto[TTK_CAMPO_DESCONTO_PLATAFORMA]),
             descontoDoVendedor: lidarComMoney(objeto[TTK_CAMPO_DESCONTO_VENDEDOR])   
         }

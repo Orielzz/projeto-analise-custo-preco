@@ -4,6 +4,7 @@ export interface ProdutoTTK extends Produto{
     precoDeVendaSemDescontoTTK: Money;
     descontoDoTTK: Money;
     descontoDoVendedor: Money;
+    dataVenda:Date
     /**
      * No caso do TTK esse atributo será uma porcentagem
      */

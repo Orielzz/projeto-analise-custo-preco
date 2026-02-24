@@ -11,12 +11,15 @@ export class GestorPlanilhaCusto {
 
     async salvarPlanilhaCustos(dados: Custo[]) {
         const custoTable = db.table<Custo>("custos");
+        await custoTable.clear();
         await custoTable.bulkAdd(dados); 
     }
 
-    carregarPlanilhaCustos() {
+    async carregarPlanilhaCustos() {
+        const custoTable = db.table<Custo>("custos");
+        return await custoTable.toArray();
     }
-    async lidarComPlanilha(a: FileList):Promise<void> {
+    async lidarComPlanilha(a: FileList|null):Promise<void> {
         if (a && a.length > 0) {
                 const arrayBuffer = await a.item(0)?.arrayBuffer();
                 const arquivo = read(arrayBuffer);
@@ -25,8 +28,11 @@ export class GestorPlanilhaCusto {
                 const x = utils.sheet_to_json(primeiraSheet,{header,range:3});
                 const xFiltrado = this.filtrarLinhas(x);
                 const produtosCusto = this.mapearProdutosCusto(xFiltrado);
+                this.validaItens(produtosCusto);
                 await this.salvarPlanilhaCustos(produtosCusto);
                 return 
+        }else{
+            throw ClienteError.com(MSG_ERRO_PLANILHA_CUSTO_VAZIA);
         }
     }
 
@@ -38,6 +44,8 @@ export class GestorPlanilhaCusto {
         })
         return semLinhasDeMetaDados;
     }
+
+   
 
     private validaItens(objetos:Custo[]): void {
         const erros:string[] = [];
@@ -63,7 +71,6 @@ export class GestorPlanilhaCusto {
         return semPrecoCadastro;
     }
 
-    /// RETORNAR DAQUI AMANHA
     private mapearProdutosCusto(objetos:any[]): Custo[] {
             const custos: Custo[] = objetos.map((objeto:any) => {
                 const custo: Custo = {

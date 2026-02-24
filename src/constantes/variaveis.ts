@@ -7,6 +7,7 @@ export const ML_CAMPO_CODIGO_ANUNCIO = '# de anúncio';
 export const ML_CAMPO_DESCRICAO = 'Título do anúncio';
 export const ML_CAMPO_TARIFA = 'Tarifa de venda e impostos (BRL)';
 export const ML_CAMPO_PRECO_VENDA = 'Receita por produtos (BRL)';
+export const ML_CAMPO_DATA = 'Data da venda';
 export const ML_REGEX_KIT = /KIT(\d+)/i;
 export const SKU_PACOTE_DIF_PRODUTOS = '0'
 
@@ -20,6 +21,7 @@ export const TTK_CAMPO_DESCRICAO = 'Product Name';
 export const TTK_CAMPO_PRECO_VENDA_SEM_DESCONTO = 'SKU Unit Original Price';
 export const TTK_CAMPO_DESCONTO_PLATAFORMA = 'SKU Platform Discount';
 export const TTK_CAMPO_DESCONTO_VENDEDOR = 'SKU Seller Discount';
+export const TTK_CAMPO_DATA = 'Created Time';
 
 
 /**
@@ -33,6 +35,7 @@ export const SHP_CAMPO_PRECO_VENDA = 'preco-acordado';
 export const SHP_CAMPO_COMISSAO = 'taxa-de-comissao-bruta';
 export const SHP_CAMPO_TAXA_DE_SERVICO = 'taxa-de-servico-liquida';
 export const SHP_CAMPO_QUANTIDADE = 'quantidade';
+export const SHP_CAMPO_DATA = 'data-de-criacao-do-pedido';
 export const SHP_REGEX_KIT = /KIT\.(\d+)\.(\d+)/i;
 
 
@@ -53,3 +56,12 @@ export const PLANILHA_CUSTO_CAMPO_KIT5 = 'KIT 5';
 
 export const TIPO_PRECO_CADASTRO = 'CADASTRO';
 export const TIPO_PRECO_PROMOCAO = 'PROMOÇÃO';
+
+
+
+
+/**
+ * TEMPOS
+ */
+export const TEMPO_FADEOUT_TOAST_SUCESSO = 5000
+export const TEMPO_FADEOUT_TOAST_ERRO = 7000

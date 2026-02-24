@@ -1,6 +1,6 @@
 import { Money } from "ts-money";
 import { MSG_ERRO_VALOR_MOEDA_INVALIDO, MSG_ERRO_QUANTIDADE_INVALIDA } from "../constantes/mensagens";
-import { CORRENCIA_MONETARIA_PADRAO, SHP_CAMPO_CODIGO_ANUNCIO, SHP_CAMPO_COMISSAO, SHP_CAMPO_DESCRICAO, SHP_CAMPO_PRECO_VENDA, SHP_CAMPO_QUANTIDADE, SHP_CAMPO_SKU, SHP_CAMPO_TAXA_DE_SERVICO, SHP_REGEX_KIT } from "../constantes/variaveis";
+import { CORRENCIA_MONETARIA_PADRAO, SHP_CAMPO_CODIGO_ANUNCIO, SHP_CAMPO_COMISSAO, SHP_CAMPO_DATA, SHP_CAMPO_DESCRICAO, SHP_CAMPO_PRECO_VENDA, SHP_CAMPO_QUANTIDADE, SHP_CAMPO_SKU, SHP_CAMPO_TAXA_DE_SERVICO, SHP_REGEX_KIT } from "../constantes/variaveis";
 import type { ProdutoShopee } from "../model/produto-shopee";
 
 export function mapearProdutosShopee(objetos:any): ProdutoShopee[] {
@@ -23,6 +23,7 @@ export function mapearProdutosShopee(objetos:any): ProdutoShopee[] {
             precoDeVendaShopee: lidarComMoney(objeto[SHP_CAMPO_PRECO_VENDA]),
             comissaoShopee: lidarComMoney(objeto[SHP_CAMPO_COMISSAO]),
             taxaDeServicoShopee: lidarComMoney(objeto[SHP_CAMPO_TAXA_DE_SERVICO]),
+            dataVenda: new Date(objeto[SHP_CAMPO_DATA]),
             isKIT: ehKIT ? true : false        };
         if (ehKIT) {
             // Exemplo: KIT.3.801.TAM.COER → pega o número após o primeiro ponto

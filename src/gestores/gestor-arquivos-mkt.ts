@@ -39,6 +39,7 @@ export class GestorArquivosMKT {
         const primeiraSheet = arquivo.Sheets[arquivo.SheetNames[0]];
         const x = utils.sheet_to_json(primeiraSheet,{header:5,range:5});
         const produtosML = mapearProdutosLimposML(x);
+        console.log(produtosML);
         return produtosML;
     }
 

@@ -55,7 +55,7 @@
             </div>
 
             <div class="text-center mt-5">
-              <button id="analisarBtn" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow" disabled>
+              <button id="analisarBtn" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow">
                 <span class="spinner-border spinner-border-sm me-2 d-none" id="spinner" role="status" aria-hidden="true"></span>
                 <span id="btnText">Analisar Preços Agora</span>
               </button>
@@ -63,25 +63,62 @@
           </div>
         </div>
 
+        <div class="card shadow mb-4" id="divDaTabela" hidden>
+          <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Análise de Vendas Individuais</h5>
+            <div class="d-flex gap-3">
+              <div>
+                <label for="filtroPlataforma" class="form-label fw-bold small">Filtrar por Plataforma</label>
+                <select id="filtroPlataforma" class="form-select form-select-sm">
+                  <option value="">Todas as plataformas</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <table id="tabelaResultados" class="table table-hover align-middle mb-0" style="width:100%">
+              <thead class="table-primary">
+                <tr>
+                  <th>Data da Venda</th>
+                  <th># da Venda</th>
+                  <th>SKU</th>
+                  <th>Produto</th>
+                  <th>Preço Venda Real</th>
+                  <th>Taxas</th>
+                  <th>Receita Líquida</th>
+                  <th>Preço Ideal Promo</th>
+                  <th>Diferença</th>
+                  <th>% vs Ideal</th>
+                  <th>Custo</th>
+                  <th>Lucro Líquido</th>
+                  <th>Margem Real</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
         
         <div aria-live="polite" aria-atomic="true" class="position-fixed top-0 end-0 p-3" style="z-index: 1090;">
           
-          <div class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" id="toastSuccess">
+          <div class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" id="toastSucesso">
             <div class="d-flex">
               <div class="toast-body fw-semibold">
                 <i class="bi bi-check-circle-fill me-2"></i>
-                <span id="successMessage">Operação realizada com sucesso!</span>
+                <span id="msgSucesso">Operação realizada com sucesso!</span>
               </div>
               <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
           </div>
 
           
-          <div class="toast align-items-center text-bg-danger border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" id="toastError">
+          <div class="toast align-items-center text-bg-danger border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true" id="toastErro">
             <div class="d-flex">
               <div class="toast-body fw-semibold">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                <span id="errorMessage">Ocorreu um erro. Tente novamente.</span>
+                <span id="msgErro">Ocorreu um erro. Tente novamente.</span>
               </div>
               <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
