@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Análise de Preços</title>
   <link href="./node_modules/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./node_modules/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link href="./node_modules/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet">
 </head>
 <body class="bg-light-subtle">
-  <div class="container py-5">
+  <div class="container-fluid py-5">
     <div class="row justify-content-center">
-      <div class="col-xl-10 col-lg-11">
+      <div class="col-12">
 
         
         <div class="card border-0 shadow-lg mb-5 rounded-4 overflow-hidden">
@@ -76,27 +78,30 @@
             </div>
           </div>
           <div class="card-body p-0">
-            <table id="tabelaResultados" class="table table-hover align-middle mb-0" style="width:100%">
-              <thead class="table-primary">
-                <tr>
-                  <th>Data da Venda</th>
-                  <th># da Venda</th>
-                  <th>SKU</th>
-                  <th>Produto</th>
-                  <th>Preço Venda Real</th>
-                  <th>Taxas</th>
-                  <th>Receita Líquida</th>
-                  <th>Preço Ideal Promo</th>
-                  <th>Diferença</th>
-                  <th>% vs Ideal</th>
-                  <th>Custo</th>
-                  <th>Lucro Líquido</th>
-                  <th>Margem Real</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
+           <div class="table-responsive">
+      <table id="tabelaResultados" class="table table-striped table-hover table-sm align-middle nowrap" style="width:100%">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Anúncio</th>
+            <th>SKU</th>
+            <th>Produto</th>
+            <th>Preço venda</th>
+            <th>Taxas</th>
+            <th>Receita líquida</th>
+            <th>Preço ideal</th>
+            <th>Diferença</th>
+            <th>% vs ideal</th>
+            <th>Custo</th>
+            <th>Lucro</th>
+            <th>Margem</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
           </div>
         </div>
 

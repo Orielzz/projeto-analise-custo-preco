@@ -1,12 +1,12 @@
 import { read, utils } from "xlsx";
 import type { Produto } from "../model/Produto";
 import slugify from "@sindresorhus/slugify";
-import { mapearProdutosShopee } from "./shopee-utils";
+import { mapearProdutosShopee } from "../utils/shopee-utils";
 import type { ProdutoShopee } from "../model/produto-shopee";
 import type { ProdutoML } from "../model/produto-ML";
-import { mapearProdutosLimposML } from "./ml-utils";
+import { mapearProdutosLimposML } from "../utils/ml-utils";
 import type { ProdutoTTK } from "../model/produto-TTK";
-import { mapearProdutosTTK } from "./ttk-utils";
+import { mapearProdutosTTK } from "../utils/ttk-utils";
 import { ClienteError } from "../erros/cliente-error";
 import { MSG_ERRO_ARQUIVO_NAO_COMPATIVEL, MSG_ERRO_NENHUM_ARQUIVO_SELECIONADO } from "../constantes/mensagens";
 
@@ -39,7 +39,6 @@ export class GestorArquivosMKT {
         const primeiraSheet = arquivo.Sheets[arquivo.SheetNames[0]];
         const x = utils.sheet_to_json(primeiraSheet,{header:5,range:5});
         const produtosML = mapearProdutosLimposML(x);
-        console.log(produtosML);
         return produtosML;
     }
 

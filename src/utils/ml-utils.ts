@@ -3,6 +3,7 @@ import { MSG_ERRO_VALOR_SKU_INVALIDO } from "../constantes/mensagens";
 import { CORRENCIA_MONETARIA_PADRAO, ML_CAMPO_CODIGO_ANUNCIO, ML_CAMPO_DATA, ML_CAMPO_DESCRICAO, ML_CAMPO_PRECO_VENDA, ML_CAMPO_SKU, ML_CAMPO_TARIFA, ML_REGEX_KIT, SKU_PACOTE_DIF_PRODUTOS } from "../constantes/variaveis";
 import { ValidacaoError } from "../erros/validacao-error";
 import type { ProdutoML } from "../model/produto-ML";
+import type { Produto } from "../model/Produto";
 
 
 
@@ -10,7 +11,6 @@ function mapearProdutoML(objetos:any[]): ProdutoML[] {
     const produtosML:ProdutoML[] = objetos.map(objeto => {
         const ehKIT = verificarSeEhKIT(objeto[ML_CAMPO_SKU]);
         if(!ehKIT) {
-            console.log(objeto[ML_CAMPO_DATA]);
             const produtoML:ProdutoML = {
                 SKU: extrairValorNumerico(objeto[ML_CAMPO_SKU]),// o SKU VEM COM CODIGO.COR.TAMANHO,
                 codigo: objeto[ML_CAMPO_CODIGO_ANUNCIO],
@@ -37,6 +37,10 @@ function mapearProdutoML(objetos:any[]): ProdutoML[] {
     })
     
     return produtosML;
+}
+
+export function isML(p:Produto): p is ProdutoML {
+    return 'precoDeVendaML' in p;
 }
 
 

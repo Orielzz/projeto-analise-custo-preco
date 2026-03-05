@@ -4,6 +4,7 @@ import { VisaoArquivosMKT } from '../visao/visao-arquivos-mkt';
 import { GestorPlanilhaCusto } from '../gestores/gestor-planilha-custo';
 import { ClienteError } from "../erros/cliente-error";
 import { GestorDados } from "../gestores/gestor-dados";
+import { repositorioPadraoCusto } from "../config/config-bd";
 
 export class ControladoraArquivos {
     private gestorArquivosMkt: GestorArquivosMKT;
@@ -14,8 +15,8 @@ export class ControladoraArquivos {
     constructor(visao: VisaoArquivosMKT) {
         this.visao = visao;
         this.gestorArquivosMkt = new GestorArquivosMKT();
-        this.gestorPlanilhaCusto = new GestorPlanilhaCusto();
-        this.gestorDados = new GestorDados();
+        this.gestorPlanilhaCusto = new GestorPlanilhaCusto(repositorioPadraoCusto());
+        this.gestorDados = new GestorDados(repositorioPadraoCusto());
     }
 
     async lidaComPlanilhaCustos() {
@@ -37,15 +38,14 @@ export class ControladoraArquivos {
         try {
             const dados =  await this.gestorDados.cruzarDados();
             this.visao.mostrarDadosProcessados(dados);
-            this.visao.mostrarSucesso(MSG_CARREGADO_COM_SUCESSO);
+            this.visao.montarTabela(dados);
         } 
         catch (error) {
             if (error instanceof ClienteError) {
                 this.visao.mostrarErro(error.erros.join('\n'))
                 return;
-            };{
             }
-            if( error instanceof Error) this.visao.mostrarErro(MSG_ERRO_PADRAO);
+            if( error instanceof Error) console.error(error);
         }
     }
 

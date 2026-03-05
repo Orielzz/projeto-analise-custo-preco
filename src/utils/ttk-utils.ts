@@ -1,5 +1,6 @@
 import { MSG_ERRO_VALOR_SKU_INVALIDO, MSG_ERRO_VALOR_MOEDA_INVALIDO } from '../constantes/mensagens';
 import { TTK_CAMPO_CODIGO_ANUNCIO, TTK_CAMPO_DATA, TTK_CAMPO_DESCONTO_PLATAFORMA, TTK_CAMPO_DESCONTO_VENDEDOR, TTK_CAMPO_DESCRICAO, TTK_CAMPO_PRECO_VENDA_SEM_DESCONTO, TTK_CAMPO_SKU } from '../constantes/variaveis';
+import type { Produto } from '../model/Produto';
 import type { ProdutoTTK } from '../model/produto-TTK';
 import { Money } from 'ts-money';
 export function mapearProdutosTTK(objetos:any): ProdutoTTK[] {
@@ -16,6 +17,11 @@ export function mapearProdutosTTK(objetos:any): ProdutoTTK[] {
         return produtoTTK;
     })
     return produtosTTK;
+}
+
+
+export function isTTK(p:Produto): p is ProdutoTTK {
+    return 'precoDeVendaTTK' in p;
 }
 
 function lidarComSKU(valor:string): Number {

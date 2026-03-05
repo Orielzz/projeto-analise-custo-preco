@@ -5,3 +5,5 @@ export const SELETOR_MENSAGEM_SUCESSO = 'msgSucesso';
 export const SELETOR_MENSAGEM_ERRO = 'msgErro';
 export const SELETOR_TOAST_ERRO = 'toastErro';
 export const SELETOR_TOAST_SUCESSO = 'toastSucesso';
+export const SELETOR_TABELA_DADOS = 'tabelaResultados';
+export const SELETOR_DIV_TABELA = 'divDaTabela';

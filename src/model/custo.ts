@@ -6,6 +6,7 @@ export interface Custo {
   custo: Money;
   plataforma: Plataforma;  
   tipoPreco: 'CADASTRO' | 'PROMOÇÃO';
+  precoIdeal: Money;
   kit2?: Money;
   kit3?: Money;
   kit4?: Money;

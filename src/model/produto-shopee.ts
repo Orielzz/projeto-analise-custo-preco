@@ -7,5 +7,5 @@ export interface ProdutoShopee extends Produto{
     taxaDeServicoShopee: Money;
     dataVenda:Date
     isKIT?: boolean;
-    qtdKIT?: Number;
+    qtdKIT?: number;
 }

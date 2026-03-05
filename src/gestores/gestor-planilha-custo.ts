@@ -1,24 +1,19 @@
 import { read, utils } from "xlsx";
 import type { Custo } from "../model/custo";
 import { Money } from "ts-money";
-import { CORRENCIA_MONETARIA_PADRAO, PLANILHA_CUSTO_CAMPO_CUSTO, PLANILHA_CUSTO_CAMPO_KIT2, PLANILHA_CUSTO_CAMPO_KIT3, PLANILHA_CUSTO_CAMPO_KIT4, PLANILHA_CUSTO_CAMPO_KIT5, PLANILHA_CUSTO_CAMPO_PLATAFORMA, PLANILHA_CUSTO_CAMPO_SKU, PLANILHA_CUSTO_CAMPO_TIPO_PRECO, TIPO_PRECO_CADASTRO } from "../constantes/variaveis";
+import { CORRENCIA_MONETARIA_PADRAO, PLANILHA_CUSTO_CAMPO_CUSTO, PLANILHA_CUSTO_CAMPO_KIT2, PLANILHA_CUSTO_CAMPO_KIT3, PLANILHA_CUSTO_CAMPO_KIT4, PLANILHA_CUSTO_CAMPO_KIT5, PLANILHA_CUSTO_CAMPO_PLATAFORMA, PLANILHA_CUSTO_CAMPO_PRECO_IDEAL, PLANILHA_CUSTO_CAMPO_SKU, PLANILHA_CUSTO_CAMPO_TIPO_PRECO, TIPO_PRECO_CADASTRO } from "../constantes/variaveis";
 import { Plataforma } from "../config/plataforma";
-import db from "../config/config-bd";
 import { MSG_ERRO_PLANILHA_CUSTO_VAZIA } from "../constantes/mensagens";
 import { ClienteError } from "../erros/cliente-error";
+import type { RepositorioCusto } from "../repositorio/repositorio-custo";
 
 export class GestorPlanilhaCusto {
+    private repo:RepositorioCusto;
 
-    async salvarPlanilhaCustos(dados: Custo[]) {
-        const custoTable = db.table<Custo>("custos");
-        await custoTable.clear();
-        await custoTable.bulkAdd(dados); 
+    constructor( repo:RepositorioCusto){
+        this.repo = repo;
     }
 
-    async carregarPlanilhaCustos() {
-        const custoTable = db.table<Custo>("custos");
-        return await custoTable.toArray();
-    }
     async lidarComPlanilha(a: FileList|null):Promise<void> {
         if (a && a.length > 0) {
                 const arrayBuffer = await a.item(0)?.arrayBuffer();
@@ -29,7 +24,7 @@ export class GestorPlanilhaCusto {
                 const xFiltrado = this.filtrarLinhas(x);
                 const produtosCusto = this.mapearProdutosCusto(xFiltrado);
                 this.validaItens(produtosCusto);
-                await this.salvarPlanilhaCustos(produtosCusto);
+                await this.repo.salvar(produtosCusto);
                 return 
         }else{
             throw ClienteError.com(MSG_ERRO_PLANILHA_CUSTO_VAZIA);
@@ -78,6 +73,7 @@ export class GestorPlanilhaCusto {
                     sku: objeto[PLANILHA_CUSTO_CAMPO_SKU],
                     plataforma: objeto[PLANILHA_CUSTO_CAMPO_PLATAFORMA],
                     tipoPreco: objeto[PLANILHA_CUSTO_CAMPO_TIPO_PRECO],
+                    precoIdeal: this.lidarComMoney(objeto[PLANILHA_CUSTO_CAMPO_PRECO_IDEAL]),
                     kit2: this.lidarComMoneyKIT(objeto[PLANILHA_CUSTO_CAMPO_KIT2] || undefined),
                     kit3: this.lidarComMoneyKIT(objeto[PLANILHA_CUSTO_CAMPO_KIT3] || undefined),
                     kit4: this.lidarComMoneyKIT(objeto[PLANILHA_CUSTO_CAMPO_KIT4] || undefined),
