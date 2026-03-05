@@ -11,7 +11,6 @@ export class VisaoArquivosMKT {
     private controladora: ControladoraArquivos
     private tabela?: Api
     
-    private arroz ='se o chat fazer errado so voltar aki' 
 
     constructor() {
         this.controladora = new ControladoraArquivos(this);
