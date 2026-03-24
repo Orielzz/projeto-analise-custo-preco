@@ -1,6 +1,6 @@
 import { Money } from "ts-money";
 import { MSG_ERRO_VALOR_SKU_INVALIDO } from "../constantes/mensagens";
-import { CORRENCIA_MONETARIA_PADRAO, ML_CAMPO_CODIGO_ANUNCIO, ML_CAMPO_DATA, ML_CAMPO_DESCRICAO, ML_CAMPO_PRECO_VENDA, ML_CAMPO_SKU, ML_CAMPO_TARIFA, ML_REGEX_KIT, SKU_PACOTE_DIF_PRODUTOS } from "../constantes/variaveis";
+import { CORRENCIA_MONETARIA_PADRAO, ML_CAMPO_CODIGO_PEDIDO, ML_CAMPO_DATA, ML_CAMPO_DESCRICAO, ML_CAMPO_PRECO_VENDA, ML_CAMPO_SKU, ML_CAMPO_TARIFA, ML_REGEX_KIT, SKU_PACOTE_DIF_PRODUTOS } from "../constantes/variaveis";
 import { ValidacaoError } from "../erros/validacao-error";
 import type { ProdutoML } from "../model/produto-ML";
 import type { Produto } from "../model/Produto";
@@ -13,24 +13,24 @@ function mapearProdutoML(objetos:any[]): ProdutoML[] {
         if(!ehKIT) {
             const produtoML:ProdutoML = {
                 SKU: extrairValorNumerico(objeto[ML_CAMPO_SKU]),// o SKU VEM COM CODIGO.COR.TAMANHO,
-                codigo: objeto[ML_CAMPO_CODIGO_ANUNCIO],
+                codigo: objeto[ML_CAMPO_CODIGO_PEDIDO],
                 descricao: objeto[ML_CAMPO_DESCRICAO],
                 dataVenda: converterDataPTBR(objeto[ML_CAMPO_DATA]),
-                tarifa: lidarComMoney(objeto[ML_CAMPO_TARIFA]),
+                tarifa: lidarComTarifa(objeto[ML_CAMPO_TARIFA]),
                 precoDeVendaML: lidarComMoney(objeto[ML_CAMPO_PRECO_VENDA])
                 }
 
                 return produtoML;
         }
           const produtoML:ProdutoML = {
-              SKU: extrairValorNumerico(objeto[ML_CAMPO_SKU]),// o SKU VEM COM CODIGO.COR.TAMANHO,
-              codigo: objeto[ML_CAMPO_CODIGO_ANUNCIO],
-              descricao: objeto[ML_CAMPO_DESCRICAO],
-              dataVenda: new Date(objeto[ML_CAMPO_DATA]),
-              tarifa: lidarComMoney(objeto[ML_CAMPO_TARIFA]),
-              precoDeVendaML: lidarComMoney(objeto[ML_CAMPO_PRECO_VENDA]),
-            isKIT: true,
-            qtdKIT: retornaQTDKit(objeto[ML_CAMPO_SKU])
+                SKU: extrairValorNumerico(objeto[ML_CAMPO_SKU]),// o SKU VEM COM CODIGO.COR.TAMANHO,
+                codigo: objeto[ML_CAMPO_CODIGO_PEDIDO],
+                descricao: objeto[ML_CAMPO_DESCRICAO],
+                dataVenda: converterDataPTBR(objeto[ML_CAMPO_DATA]),
+                tarifa: lidarComTarifaKit(objeto[ML_CAMPO_TARIFA], Number( retornaQTDKit(objeto[ML_CAMPO_SKU]))),
+                precoDeVendaML: lidarComMoneyKitQtd(objeto[ML_CAMPO_PRECO_VENDA], Number( retornaQTDKit(objeto[ML_CAMPO_SKU]))),
+                isKIT: true,
+                qtdKIT: retornaQTDKit(objeto[ML_CAMPO_SKU])
                 }
 
                 return produtoML;
@@ -101,6 +101,32 @@ function lidarComMoney(valor:string): Money {
     return money;
 }
 
+function lidarComMoneyKitQtd(valor:string, qtd:number): Money {
+    const money = Money.fromDecimal(Number(valor), CORRENCIA_MONETARIA_PADRAO);
+    return money.divide(qtd);
+}
+
+
+
+/**
+ * TODO: 
+ * lidar com tarifa mercado livre porque agora tem a tarifa do envio que não necessariamente está inclusa nas tarifas gerais
+ * é necessário verificar se a tarifa de envio possui uma receita de envio correspondente, caso sim ai sim nao precisa soma-la
+ * caso contrario a tarifa de envio e a tarifa geral devem ser somadas
+ */
+function lidarComTarifa(valor:string): Money {
+    const money = Money.fromDecimal(Number(valor), CORRENCIA_MONETARIA_PADRAO);
+    if(money.isNegative()){
+        return money.multiply(-1);
+    }
+    return money;
+}
+
+
+function lidarComTarifaKit(valor:string, qtd:number): Money {
+    const money = Money.fromDecimal(Number(valor), CORRENCIA_MONETARIA_PADRAO);
+    return money.divide(qtd);
+}
 function converterDataPTBR(dataString:string):Date {
     const meses:Record<string, number> = {
         "janeiro": 0, "fevereiro": 1, "março": 2, "abril": 3,

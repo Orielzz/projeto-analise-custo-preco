@@ -1,6 +1,6 @@
 import { Money } from "ts-money";
 import { MSG_ERRO_VALOR_MOEDA_INVALIDO, MSG_ERRO_QUANTIDADE_INVALIDA } from "../constantes/mensagens";
-import { CORRENCIA_MONETARIA_PADRAO, SHP_CAMPO_CODIGO_ANUNCIO, SHP_CAMPO_COMISSAO, SHP_CAMPO_DATA, SHP_CAMPO_DESCRICAO, SHP_CAMPO_PRECO_VENDA, SHP_CAMPO_QUANTIDADE, SHP_CAMPO_SKU, SHP_CAMPO_TAXA_DE_SERVICO, SHP_REGEX_KIT } from "../constantes/variaveis";
+import { CORRENCIA_MONETARIA_PADRAO, SHP_CAMPO_CODIGO_PEDIDO, SHP_CAMPO_COMISSAO, SHP_CAMPO_DATA, SHP_CAMPO_DESCRICAO, SHP_CAMPO_PRECO_VENDA, SHP_CAMPO_QUANTIDADE, SHP_CAMPO_SKU, SHP_CAMPO_TAXA_DE_SERVICO, SHP_REGEX_KIT } from "../constantes/variaveis";
 import type { ProdutoShopee } from "../model/produto-shopee";
 import type { Produto } from "../model/Produto";
 
@@ -14,7 +14,7 @@ export function mapearProdutosShopee(objetos:any): ProdutoShopee[] {
 
         const p:ProdutoShopee = {
             SKU: skuNum,
-            codigo: objeto[SHP_CAMPO_CODIGO_ANUNCIO],
+            codigo: objeto[SHP_CAMPO_CODIGO_PEDIDO],
             descricao: objeto[SHP_CAMPO_DESCRICAO],
             precoDeVendaShopee: lidarComMoney(objeto[SHP_CAMPO_PRECO_VENDA]),
             comissaoShopee: lidarComMoney(objeto[SHP_CAMPO_COMISSAO]),
